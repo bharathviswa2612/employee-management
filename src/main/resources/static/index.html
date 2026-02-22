@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .form-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 350px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .message {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="form-container">
+    <h2>Employee Registration</h2>
+
+    <form id="employeeForm">
+        <input type="text" id="employeeId" placeholder="Employee ID" required>
+        <input type="text" id="employeeName" placeholder="Employee Name" required>
+        <input type="email" id="employeeEmail" placeholder="Employee Email" required>
+        <input type="text" id="location" placeholder="Location" required>
+
+        <button type="submit">Save Employee</button>
+    </form>
+
+    <div class="message" id="message"></div>
+</div>
+
+<script>
+    document.getElementById("employeeForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const employee = {
+            employeeId: document.getElementById("employeeId").value,
+            employeeName: document.getElementById("employeeName").value,
+            employeeEmail: document.getElementById("employeeEmail").value,
+            location: document.getElementById("location").value
+        };
+
+        fetch("/employees", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(employee)
+        })
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById("message").innerText = "Employee Saved Successfully!";
+            document.getElementById("employeeForm").reset();
+        })
+        .catch(error => {
+            document.getElementById("message").innerText = "Error saving employee!";
+        });
+    });
+</script>
+
+</body>
+</html>
